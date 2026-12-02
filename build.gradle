@@ -1,0 +1,65 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.myautodraw'
+    compileSdk 35
+
+    defaultConfig {
+        // Ho tro -P cho cong cu build: -PappId=... -PversionName=... -PversionCode=... -Pminify=true
+        applicationId (project.hasProperty('appId') ? project.property('appId').toString() : "com.myautodraw")
+        minSdk 24
+        targetSdk 34
+        versionCode (project.hasProperty('versionCode') ? project.property('versionCode').toString().toInteger() : 26)
+        versionName (project.hasProperty('versionName') ? project.property('versionName').toString() : "26")
+    }
+
+    signingConfigs {
+        release {
+            def ks = file("myautodraw-release.jks")
+            if (ks.exists()) {
+                storeFile ks
+                storePassword "myautodraw_release_key"
+                keyAlias "myautodraw"
+                keyPassword "myautodraw_release_key"
+            }
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+        debug {
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
+    buildTypes {
+        release {
+            // -Pminify=true => bat R8 (APK nho hon)
+            minifyEnabled (project.hasProperty('minify') ? project.property('minify').toString().toBoolean() : false)
+            shrinkResources (project.hasProperty('minify') ? project.property('minify').toString().toBoolean() : false)
+            signingConfig (file("myautodraw-release.jks").exists() ? signingConfigs.release : signingConfigs.debug)
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    // v23.1: project KHÔNG dùng AppCompat / Material / ConstraintLayout
+    // (toàn bộ widget là android.widget.* của framework).
+    // Bỏ hẳn dependency ngoài => build không cần tải thư viện nào từ Maven,
+    // nên không còn lỗi "Dependency ... not found" hay
+    // "aapt: No resource found ... Theme.MaterialComponents...".
+    // Nếu sau này thêm thư viện, nhớ bật lại android.useAndroidX=true trong gradle.properties.
+}

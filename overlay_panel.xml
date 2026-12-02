@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_overlay_panel"
+    android:elevation="14dp"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <!-- Thanh điều khiển chính -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnDragHandle"
+            android:layout_width="26dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="✥"
+            android:textColor="#A78BFA"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnToggleMarkers"
+            style="@style/OverlayBtn"
+            android:background="@drawable/bg_btn_muted"
+            android:text="Khung" />
+
+        <Button
+            android:id="@+id/btnColorModeSwitch"
+            style="@style/OverlayBtn"
+            android:background="@drawable/bg_btn_primary"
+            android:text="Màu:Tay" />
+
+        <Button
+            android:id="@+id/btnStartDraw"
+            style="@style/OverlayBtn"
+            android:background="@drawable/bg_btn_success"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="▶ Vẽ" />
+
+        <Button
+            android:id="@+id/btnPauseDraw"
+            style="@style/OverlayBtn"
+            android:background="@drawable/bg_btn_warn"
+            android:text="⏸" />
+
+        <Button
+            android:id="@+id/btnStopDraw"
+            style="@style/OverlayBtn"
+            android:background="@drawable/bg_btn_danger"
+            android:text="■" />
+
+        <Button
+            android:id="@+id/btnTurnOff"
+            style="@style/OverlayBtn"
+            android:background="@drawable/bg_btn_danger"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="⏹ TẮT" />
+    </LinearLayout>
+
+    <!-- Thanh định vị màu tự động (Crosshair) -->
+    <LinearLayout
+        android:id="@+id/layoutAutoCalibBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_overlay_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="5dp"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/btnSetupAutoColor"
+            style="@style/OverlayBtnSmall"
+            android:background="@drawable/bg_btn_info"
+            android:text="⚙ Định vị" />
+
+        <Button
+            android:id="@+id/btnTestAutoColor"
+            style="@style/OverlayBtnSmall"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_btn_warn"
+            android:text="Test màu" />
+
+        <Button
+            android:id="@+id/btnResetMarkers"
+            style="@style/OverlayBtnSmall"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_btn_muted"
+            android:text="Căn khung" />
+
+        <Button
+            android:id="@+id/btnAiRepairToggle"
+            style="@style/OverlayBtnSmall"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_btn_success"
+            android:text="AI Sửa:Bật" />
+    </LinearLayout>
+
+    <!-- Thanh chọn màu thủ công -->
+    <LinearLayout
+        android:id="@+id/layoutManualPickBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_overlay_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="5dp"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/viewColorPreview"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:background="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/txtPickColorCode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="#FFFFFF&#10;H0 S0 V100"
+            android:textColor="@color/textLight"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnSkipColor"
+            style="@style/OverlayBtnSmall"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_btn_muted"
+            android:text="Bỏ qua" />
+
+        <Button
+            android:id="@+id/btnContinueDraw"
+            style="@style/OverlayBtnSmall"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_btn_primary"
+            android:text="Vẽ tiếp ▶" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtOverlayStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:maxWidth="336dp"
+        android:text="v26 — Đặt [Khung vẽ] rồi bấm Vẽ."
+        android:textColor="#CBD5E1"
+        android:textSize="10sp" />
+
+    <TextView
+        android:id="@+id/txtOverlayProgress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:maxWidth="336dp"
+        android:text="0% • Sẵn sàng"
+        android:textColor="#34D399"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+</LinearLayout>

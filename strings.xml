@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AutoDraw Studio</string>
+    <string name="service_description">AutoDraw Studio v26 (@ellenjoe023) - Vẽ nét tự động, định vị màu H-S-V, AI khử mờ, tự quét sửa đa vòng. Cần nhập key trong app.</string>
+</resources>

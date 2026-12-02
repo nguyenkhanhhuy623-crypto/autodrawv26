@@ -1,0 +1,684 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="32dp">
+
+        <!-- ===== HEADER ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="AutoDraw Pro"
+                    android:textColor="@color/textLight"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="v26 • Vẽ nét tự động • Tối đa 128 màu / 800px"
+                    android:textColor="@color/textMuted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnGuide"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_pill"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:stateListAnimator="@null"
+                android:text="📖 Hướng dẫn"
+                android:textAllCaps="false"
+                android:textColor="@color/textLight"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- ===== 1. THIẾT LẬP ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView style="@style/SectionTitle" android:text="THIẾT LẬP NHANH" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnLoad"
+                    style="@style/ActionBtn"
+                    android:background="@drawable/bg_btn_primary"
+                    android:text="① Chọn ảnh" />
+
+                <Button
+                    android:id="@+id/btnPerm"
+                    style="@style/ActionBtn"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_btn_secondary"
+                    android:text="② Overlay" />
+
+                <Button
+                    android:id="@+id/btnService"
+                    style="@style/ActionBtn"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_btn_secondary"
+                    android:text="③ Trợ năng" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnTurnOff"
+                    style="@style/ActionBtn"
+                    android:background="@drawable/bg_btn_danger"
+                    android:text="🔴 TẮT hết menu + khung" />
+
+                <Button
+                    android:id="@+id/btnBringBack"
+                    style="@style/ActionBtn"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_btn_success"
+                    android:text="🟢 Bật lại menu" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="2dp"
+                android:text="Chọn ảnh → chọn Kiểu vẽ/Preset → bật Overlay + Trợ năng → đặt KHUNG VẼ trong Builda rồi bấm Vẽ."
+                android:textColor="@color/textMuted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- ===== 2. PREVIEW ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView style="@style/SectionTitle" android:text="XEM TRƯỚC" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_input"
+                android:clipToOutline="true">
+
+                <ImageView
+                    android:id="@+id/imgBackground"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:alpha="0.12"
+                    android:scaleType="centerCrop" />
+
+                <ImageView
+                    android:id="@+id/imgPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="6dp"
+                    android:scaleType="fitCenter" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_pill"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:text="🔍 Chạm để phóng to"
+                    android:textColor="@color/textMuted"
+                    android:textSize="11sp" />
+
+                <ProgressBar
+                    android:id="@+id/progressProcessing"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnComparePreview"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_btn_secondary"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:stateListAnimator="@null"
+                    android:text="👁 Ảnh gốc"
+                    android:textAllCaps="false"
+                    android:textColor="@color/textLight"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/txtEstimatedTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="⏱ Ước tính thời gian vẽ: —"
+                    android:textColor="#34D399"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== 3. KIỂU VẼ ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView style="@style/SectionTitle" android:text="KIỂU VẼ" />
+
+            <RadioGroup
+                android:id="@+id/rgMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbColor"
+                    style="@style/Segment"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="🎨 Đủ màu" />
+
+                <RadioButton
+                    android:id="@+id/rbEdge"
+                    style="@style/Segment"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="✏️ Nét viền" />
+
+                <RadioButton
+                    android:id="@+id/rbThreshold"
+                    style="@style/Segment"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="🖋 Nét đậm" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Nét viền / Nét đậm: vẽ đường nét liền theo biên hình. Đủ màu: tô từng mảng màu."
+                android:textColor="@color/textMuted"
+                android:textSize="11sp" />
+
+            <CheckBox
+                android:id="@+id/cbIgnoreWhite"
+                style="@style/Check"
+                android:layout_marginTop="6dp"
+                android:text="Bỏ nền trắng viền ngoài (chỉ bật với ảnh nền trắng)" />
+        </LinearLayout>
+
+        <!-- ===== 4. AI ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView style="@style/SectionTitle" android:text="✨ AI STUDIO" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnAiAutoOptimize"
+                    style="@style/ActionBtn"
+                    android:background="@drawable/bg_btn_primary"
+                    android:text="✨ AI Tự tối ưu" />
+
+                <Button
+                    android:id="@+id/btnAiAssistant"
+                    style="@style/ActionBtn"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_btn_secondary"
+                    android:text="🤖 Trợ lý AI" />
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/cbAiEnhance"
+                style="@style/Check"
+                android:layout_marginTop="8dp"
+                android:text="Khử mờ đa tầng" />
+
+            <CheckBox
+                android:id="@+id/cbAiRemoveBg"
+                style="@style/Check"
+                android:text="Tách nền" />
+
+            <CheckBox
+                android:id="@+id/cbAiAutoRepair"
+                style="@style/Check"
+                android:text="Tự quét &amp; tự vẽ sửa đa vòng (tối đa 3 vòng)" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Phong cách xử lý"
+                android:textColor="@color/textMuted"
+                android:textSize="12sp" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
+
+                <RadioGroup
+                    android:id="@+id/rgAiStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton android:id="@+id/rbStyleOrig" style="@style/Chip" android:text="Gốc" />
+                    <RadioButton android:id="@+id/rbStyleAnime" style="@style/Chip" android:layout_marginStart="6dp" android:text="Anime" />
+                    <RadioButton android:id="@+id/rbStyleSketch" style="@style/Chip" android:layout_marginStart="6dp" android:text="Chì" />
+                    <RadioButton android:id="@+id/rbStyleVivid" style="@style/Chip" android:layout_marginStart="6dp" android:text="Rực rỡ" />
+                    <RadioButton android:id="@+id/rbStyleWatercolor" style="@style/Chip" android:layout_marginStart="6dp" android:text="Màu nước" />
+                    <RadioButton android:id="@+id/rbStyleOil" style="@style/Chip" android:layout_marginStart="6dp" android:text="Sơn dầu" />
+                </RadioGroup>
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/txtAiReport"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_inner_box"
+                android:padding="10dp"
+                android:text="AI sẵn sàng: chọn ảnh để tự phát hiện độ mờ, tách màu và sửa đa vòng."
+                android:textColor="#C4B5FD"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- ===== 5. PRESET ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView style="@style/SectionTitle" android:text="PRESET NHANH" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPresetFast"
+                    style="@style/ActionBtn"
+                    android:background="@drawable/bg_btn_muted"
+                    android:text="⚡ Nhanh siêu tốc" />
+
+                <Button
+                    android:id="@+id/btnPresetBalanced"
+                    style="@style/ActionBtn"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_btn_info"
+                    android:text="⚖️ Cân bằng" />
+
+                <Button
+                    android:id="@+id/btnPresetUltra"
+                    style="@style/ActionBtn"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_btn_primary"
+                    android:text="💎 Siêu nét" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnCustomPresets"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_btn_secondary"
+                android:stateListAnimator="@null"
+                android:text="💾 Hồ sơ riêng (lưu / tải cấu hình)"
+                android:textAllCaps="false"
+                android:textColor="@color/textLight"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- ===== 6. THÔNG SỐ ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView style="@style/SectionTitle" android:text="THÔNG SỐ VẼ" />
+
+            <TextView
+                android:id="@+id/txtColorCountLabel"
+                style="@style/Label"
+                android:text="Số màu tách: 28 màu" />
+
+            <SeekBar
+                android:id="@+id/seekColorCount"
+                style="@style/Slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="126"
+                android:progress="26" />
+
+            <TextView
+                android:id="@+id/txtThreshLabel"
+                style="@style/Label"
+                android:layout_marginTop="8dp"
+                android:text="Độ chi tiết: 175" />
+
+            <SeekBar
+                android:id="@+id/seekThresh"
+                style="@style/Slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="255"
+                android:progress="175" />
+
+            <TextView
+                android:id="@+id/txtSpeedLabel"
+                style="@style/Label"
+                android:layout_marginTop="8dp"
+                android:text="Thời gian vẽ mỗi nét: 26ms" />
+
+            <SeekBar
+                android:id="@+id/seekSpeed"
+                style="@style/Slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100"
+                android:progress="26" />
+
+            <TextView
+                android:id="@+id/txtColorHarmonyLabel"
+                style="@style/Label"
+                android:layout_marginTop="8dp"
+                android:text="Hài hòa màu sắc: 0%" />
+
+            <SeekBar
+                android:id="@+id/seekColorHarmony"
+                style="@style/Slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100"
+                android:progress="0" />
+
+            <CheckBox
+                android:id="@+id/cbDither"
+                style="@style/Check"
+                android:layout_marginTop="8dp"
+                android:text="Floyd-Steinberg Dithering (chuyển màu mượt)" />
+
+            <CheckBox
+                android:id="@+id/cbProgressiveDraw"
+                style="@style/Check"
+                android:text="Vẽ lũy tiến (tô nền trước, chi tiết sau)" />
+        </LinearLayout>
+
+        <!-- ===== 7. MÀU ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView style="@style/SectionTitle" android:text="ĐỔI MÀU KHI VẼ" />
+
+            <RadioGroup
+                android:id="@+id/rgColorPickMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbPickManual"
+                    style="@style/Segment"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="✋ Thủ công" />
+
+                <RadioButton
+                    android:id="@+id/rbPickAuto"
+                    style="@style/Segment"
+                    android:layout_width="0dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="🎯 Tự động" />
+            </RadioGroup>
+
+            <LinearLayout
+                android:id="@+id/layoutAutoColorStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_inner_box"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/txtAutoColorCalibStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="⚠️ Chưa định vị tâm ngắm Crosshair H-S-V."
+                    android:textColor="#FCD34D"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnOpenColorSetup"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_btn_warn"
+                    android:stateListAnimator="@null"
+                    android:text="⚙ Mở Định vị màu (Crosshair H-S-V)"
+                    android:textAllCaps="false"
+                    android:textColor="#1F1300"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Bảng màu tách"
+                    android:textColor="@color/textLight"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnToggleAllColors"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_pill"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:stateListAnimator="@null"
+                    android:text="Bật/Tắt hết"
+                    android:textAllCaps="false"
+                    android:textColor="@color/textLight"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Chạm: chỉnh HSV • Giữ: bật/tắt màu"
+                android:textColor="@color/textMuted"
+                android:textSize="11sp" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/layoutColorSwatches"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- Editor màu đang chọn -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_inner_box"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/viewSelectedColorBox"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="#000000" />
+
+                    <TextView
+                        android:id="@+id/txtSelectedColorHex"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:text="Màu đang chọn: #000000"
+                        android:textColor="@color/textLight"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <CheckBox
+                        android:id="@+id/cbLayerEnabled"
+                        style="@style/Check"
+                        android:text="Vẽ màu này" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/HsvRow" android:layout_marginTop="10dp">
+                    <TextView style="@style/HsvLabel" android:text="H" />
+                    <SeekBar android:id="@+id/seekHue" style="@style/Slider" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="360" android:progress="0" />
+                    <TextView android:id="@+id/txtHueVal" style="@style/HsvValue" android:text="0" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/HsvRow">
+                    <TextView style="@style/HsvLabel" android:text="S" />
+                    <SeekBar android:id="@+id/seekSat" style="@style/Slider" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="100" android:progress="0" />
+                    <TextView android:id="@+id/txtSatVal" style="@style/HsvValue" android:text="0" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/HsvRow">
+                    <TextView style="@style/HsvLabel" android:text="V" />
+                    <SeekBar android:id="@+id/seekVal" style="@style/Slider" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="100" android:progress="0" />
+                    <TextView android:id="@+id/txtValVal" style="@style/HsvValue" android:text="0" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Footer -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="AutoDraw Studio v26 • @ellenjoe023"
+            android:textColor="#64748B"
+            android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>

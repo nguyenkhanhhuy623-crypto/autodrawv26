@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="316dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_post_draw_card"
+    android:elevation="18dp"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtPostDrawTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="✨ Vẽ xong! Cần AI chỉnh gì không?"
+            android:textColor="#C4B5FD"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtPostDrawSub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Chọn một mục để AI phân tích và vẽ sửa:"
+            android:textColor="#94A3B8"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnFixOpt1"
+            style="@style/PostBtn"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_btn_secondary"
+            android:text="1. Ảnh mờ / chưa giống ảnh gốc" />
+
+        <Button
+            android:id="@+id/btnFixOpt2"
+            style="@style/PostBtn"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_btn_secondary"
+            android:text="2. Ảnh thiếu màu sắc" />
+
+        <Button
+            android:id="@+id/btnFixOpt3"
+            style="@style/PostBtn"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_btn_secondary"
+            android:text="3. Chưa vẽ xong nhưng báo hoàn thành" />
+
+        <Button
+            android:id="@+id/btnFixOpt4"
+            style="@style/PostBtn"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_btn_secondary"
+            android:text="4. Khác (nhập lỗi để AI sửa)"
+            android:textColor="#FCD34D" />
+
+        <!-- Form nhập lỗi cho mục 4 -->
+        <LinearLayout
+            android:id="@+id/layoutCustomIssueBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_inner_box"
+            android:orientation="vertical"
+            android:padding="8dp"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/etCustomIssue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_input_dark"
+                android:gravity="top|start"
+                android:hint="Mô tả lỗi (vd: chấm trắng, lệch màu, đứt nét...)"
+                android:inputType="textMultiLine"
+                android:minLines="2"
+                android:padding="8dp"
+                android:textColor="#F8FAFC"
+                android:textColorHint="#64748B"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnSubmitCustomFix"
+                style="@style/PostBtn"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_btn_primary"
+                android:text="🤖 AI phân tích &amp; sửa ngay" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnFixOpt5"
+            style="@style/PostBtn"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_btn_success"
+            android:text="5. Không gặp lỗi (hoàn tất)" />
+
+        <Button
+            android:id="@+id/btnFixOpt6"
+            style="@style/PostBtn"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_btn_muted"
+            android:text="6. Vẽ lại từ đầu với cài đặt mới" />
+
+        <Button
+            android:id="@+id/btnPostTurnOff"
+            style="@style/PostBtn"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_btn_danger"
+            android:text="⏹ TẮT hết menu &amp; khung vẽ" />
+    </LinearLayout>
+</ScrollView>
